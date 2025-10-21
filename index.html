@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Módulo 5: Tu Marca Digital - LinkedIn</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .font-mono {
+            font-family: 'Roboto Mono', monospace;
+        }
+        .slide {
+            transition: opacity 0.5s ease-in-out;
+            width: 100%;
+        }
+        .slide-content {
+            animation: fadeIn 0.8s ease-in-out;
+            position: relative;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .nav-btn {
+            background: linear-gradient(90deg, #38bdf8, #818cf8);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .nav-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(129, 140, 248, 0.4);
+        }
+        .input-field {
+             background-color: #334155;
+             border: 1px solid #475569;
+             border-radius: 8px;
+             padding: 0.75rem;
+             color: white;
+             transition: all 0.2s ease-in-out;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px #38bdf844;
+        }
+        .prompt-box {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-left: 4px solid #f59e0b;
+            color: #cbd5e1;
+            border-radius: 8px;
+            padding: 1rem;
+            position: relative;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: #475569;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .copy-btn:hover {
+            background-color: #64748B;
+        }
+        .help-btn {
+            position: absolute;
+            top: -20px;
+            right: -10px;
+            background-color: #fbbf24;
+            color: #422006;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px rgba(251, 191, 36, 0.3);
+            transition: transform 0.2s;
+            z-index: 10;
+        }
+        .help-btn:hover {
+            transform: scale(1.1);
+        }
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(15, 23, 42, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            opacity: 0;
+            transition: opacity 0.3s ease-in-out;
+            pointer-events: none;
+        }
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-content {
+            background-color: #1e233b;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-in-out;
+        }
+        .modal-overlay.active .modal-content {
+            transform: scale(1);
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-white flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div class="w-full max-w-4xl">
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-700 rounded-full h-2.5 mb-4">
+            <div id="progressBar" class="bg-sky-500 h-2.5 rounded-full" style="width: 0%; transition: width 0.5s ease-in-out;"></div>
+        </div>
+
+        <!-- Slides Container -->
+        <div id="slidesContainer" class="bg-slate-800 rounded-lg shadow-2xl p-6 md:p-10 relative min-h-[600px] flex items-center">
+            
+            <!-- Slide 1: Welcome -->
+            <div class="slide">
+                <div class="slide-content text-center">
+                    <button class="help-btn" data-slide="0">?</button>
+                    <span class="text-sky-400 font-semibold">Guía de Empleabilidad en IA</span>
+                    <h1 class="text-4xl md:text-5xl font-bold mt-2 mb-4">Módulo 5: Tu Marca Digital en LinkedIn</h1>
+                    <p class="text-slate-400 max-w-2xl mx-auto mb-8">Tu hoja de vida te consigue la entrevista, pero tu perfil de LinkedIn trabaja para ti 24/7. Es tu valla publicitaria profesional. Un perfil bien optimizado atrae reclutadores, mientras que uno incompleto... los aleja. ¡Vamos a convertir el tuyo en un imán de oportunidades!</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Photo -->
+            <div class="slide hidden">
+                <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="1">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Paso 1: La Foto de Perfil</h3>
+                    <p class="text-slate-400 mb-4">Es tu primera impresión digital. Debe transmitir profesionalismo y cercanía.</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <ul class="list-disc list-inside space-y-2 text-green-400">
+                             <strong class="text-white text-lg">✅ Lo que SÍ funciona:</strong>
+                            <li>Fondo neutro y simple.</li>
+                            <li>Buena iluminación (luz de frente).</li>
+                            <li>Ropa profesional (camisa, blusa).</li>
+                            <li>¡Una sonrisa genuina!</li>
+                        </ul>
+                        <ul class="list-disc list-inside space-y-2 text-red-400">
+                             <strong class="text-white text-lg">❌ Lo que NO funciona:</strong>
+                            <li>Selfies en el baño o el carro.</li>
+                            <li>Fotos recortadas de un paseo.</li>
+                            <li>Gafas de sol o gorras.</li>
+                            <li>Fotos de cuerpo entero.</li>
+                        </ul>
+                    </div>
+                    <div class="text-center mt-8 bg-sky-900/50 text-sky-300 border border-sky-700 p-4 rounded-lg">
+                        <h4 class="font-bold">Herramienta PRO: PFPMaker.com</h4>
+                        <p>Sube una buena foto tuya y esta IA gratuita le quitará el fondo y te dará docenas de opciones profesionales. ¡Pruébala!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Slide 3: Banner -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="2">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Paso 2: El Banner - Tu Valla Publicitaria</h3>
+                    <p class="text-slate-400 mb-4">El espacio detrás de tu foto debe comunicar tu especialidad en 2 segundos.</p>
+                    <img src="https://placehold.co/600x150/1e293b/38bdf8?text=Inteligencia+Artificial+%7C+Machine+Learning+%7C+Python" alt="Ejemplo de Banner de LinkedIn" class="rounded-lg mx-auto shadow-lg mb-6">
+                    <h4 class="font-semibold text-amber-300 mb-2">⭐ Prompt para IA de Diseño (Canva, Microsoft Designer)</h4>
+                    <div class="prompt-box text-sm">
+                        <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+                        <p class="font-bold">Crea un banner para perfil de LinkedIn (tamaño 1584x396 píxeles).</p>
+                        <p class="mt-2">El estilo debe ser tecnológico, profesional y minimalista. Usa un fondo con un degradado sutil de azul oscuro (#0F172A) a cian (#06B6D4). A la derecha, incluye el texto en letras blancas y claras:</p>
+                        <p class="mt-2 font-mono bg-slate-900 p-2 rounded text-sky-300">"Inteligencia Artificial | Machine Learning | Python | Data Science"</p>
+                        <p class="mt-2">Asegúrate de que el diseño sea limpio y no esté sobrecargado.</p>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Slide 4: Headline -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="3">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Paso 3: El Titular - Tu Frase de Impacto</h3>
+                    <p class="text-slate-400 mb-4">Es el texto más importante. Aparece junto a tu nombre en todo LinkedIn.</p>
+                    <p class="text-slate-300 mb-2 font-semibold">Fórmula:</p>
+                    <p class="font-mono text-center bg-slate-700 p-3 rounded-lg text-sky-300 mb-4">[Tu Rol Aspiracional] | [Habilidad Clave 1] | [Habilidad Clave 2] | [Valor que Aportas]</p>
+                    <input type="text" id="headline_input" class="input-field w-full" placeholder="Escribe aquí tu borrador del titular...">
+                     <div class="mt-4">
+                        <h4 class="font-semibold text-amber-300 mb-2">⭐ Prompt Profesional para Gemini</h4>
+                        <div class="prompt-box text-sm">
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+                            <p class="font-bold">Actúa como un coach de marca personal para tecnólogos.</p>
+                            <p class="mt-2">Mi borrador de titular de LinkedIn es:</p>
+                            <p class="font-mono bg-slate-900 p-2 rounded my-2 text-sky-300">"[Pega aquí tu borrador de titular]"</p>
+                            <p>Mis habilidades principales son [Ej: Python, SQL, Machine Learning, Power BI]. Estoy buscando mi primer rol como [Ej: Analista de Datos].</p>
+                            <p class="mt-2">Por favor, optimiza mi titular usando la fórmula: [Rol] | [Habilidad 1] | [Habilidad 2] | [Valor Agregado]. Genera 3 opciones profesionales y potentes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: About Section -->
+            <div class="slide hidden">
+                 <div class="slide-content w-full">
+                    <button class="help-btn" data-slide="4">?</button>
+                    <h3 class="text-2xl font-bold text-sky-400 mb-2">Paso 4: El "Acerca de" - Tu Historia</h3>
+                    <p class="text-slate-400 mb-4">Aquí conectas a nivel humano. Cuenta tu "porqué" en primera persona.</p>
+                    <textarea id="about_input" rows="8" class="input-field w-full" placeholder="Escribe un borrador sobre qué te motivó a estudiar IA y qué tipo de problemas te gustaría resolver..."></textarea>
+                     <div class="mt-4">
+                        <h4 class="font-semibold text-amber-300 mb-2">⭐ Prompt Profesional para Gemini</h4>
+                        <div class="prompt-box text-sm">
+                            <button class="copy-btn" onclick="copyPrompt(this)">Copiar</button>
+                            <p class="font-bold">Escribe una sección "Acerca de" para mi perfil de LinkedIn.</p>
+                            <p class="mt-2">Mi historia es: Soy un [tu perfil anterior, ej: 'Administrador de Empresas'] que completó un bootcamp en IA. Me apasiona el sector [menciona un sector, ej: 'financiero'] porque [explica tu motivación]. Mis habilidades técnicas clave son [lista de 3-4 habilidades].</p>
+                            <p class="mt-2">Mi borrador de texto es:</p>
+                             <p class="font-mono bg-slate-900 p-2 rounded my-2 text-sky-300">"[Pega aquí tu borrador]"</p>
+                            <p class="mt-2">Por favor, reescribe este texto en un resumen profesional (3-4 párrafos cortos). Debe tener un tono enérgico, contar una historia y terminar con un llamado a la acción (ej: "Conectemos para hablar sobre cómo puedo aportar valor...").</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 6: Key Sections -->
+            <div class="slide hidden">
+                <div class="slide-content w-full">
+                   <button class="help-btn" data-slide="5">?</button>
+                   <h3 class="text-2xl font-bold text-sky-400 mb-4 text-center">Paso 5: Las Secciones Vitales</h3>
+                   <p class="text-slate-400 mb-6 text-center">Un perfil completo genera confianza. Asegúrate de tener estas secciones al día.</p>
+                   <ul class="space-y-4 max-w-lg mx-auto">
+                       <li class="flex items-start bg-slate-700 p-4 rounded-lg">
+                           <input type="checkbox" class="h-6 w-6 mt-1 mr-4 bg-slate-900 border-slate-500 text-sky-500 focus:ring-sky-500">
+                           <div><strong class="text-white">Educación:</strong> Añade el Bootcamp y en la descripción, incluye 3-4 puntos sobre las tecnologías y modelos que aprendiste.</div>
+                        </li>
+                       <li class="flex items-start bg-slate-700 p-4 rounded-lg">
+                           <input type="checkbox" class="h-6 w-6 mt-1 mr-4 bg-slate-900 border-slate-500 text-sky-500 focus:ring-sky-500">
+                           <div><strong class="text-white">Licencias y certificaciones:</strong> Si el Bootcamp te dio una, ¡súbela aquí! Es una prueba social muy fuerte.</div>
+                        </li>
+                       <li class="flex items-start bg-sky-900/50 p-4 rounded-lg border border-sky-700">
+                           <input type="checkbox" class="h-6 w-6 mt-1 mr-4 bg-slate-900 border-sky-500 text-sky-500 focus:ring-sky-500">
+                           <div><strong class="text-white">¡PROYECTOS!:</strong> Esta sección es CRUCIAL. Añade tus 3 mejores proyectos, con una buena descripción y, lo más importante, ¡el enlace a tu repositorio de GitHub!</div>
+                        </li>
+                   </ul>
+               </div>
+           </div>
+
+            <!-- Final Slide -->
+            <div class="slide hidden">
+                <div class="slide-content text-center w-full">
+                    <button class="help-btn" data-slide="6">?</button>
+                    <h1 class="text-4xl font-bold mb-4 text-green-400">¡Tu Perfil está Optimizado!</h1>
+                    <p class="text-slate-300 text-lg max-w-2xl mx-auto mb-6">¡Felicitaciones! Has transformado tu perfil de LinkedIn en una poderosa herramienta profesional que te abrirá puertas mientras duermes.</p>
+                     <p class="text-slate-400 font-semibold">Ahora, tu misión es ponerlo a trabajar:</p>
+                     <ul class="list-disc list-inside text-left max-w-md mx-auto mt-4 text-slate-300">
+                         <li>Conecta con 5 reclutadores de empresas de tecnología en Bogotá esta semana.</li>
+                         <li>Comenta en 2-3 publicaciones de líderes del sector de IA en Colombia.</li>
+                         <li>Comparte uno de tus proyectos de GitHub con una breve explicación.</li>
+                     </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between mt-6">
+            <button id="prevBtn" class="bg-slate-600 hover:bg-slate-500 text-white font-bold py-2 px-6 rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed">Anterior</button>
+            <button id="nextBtn" class="nav-btn text-white font-bold py-2 px-6 rounded-lg transition-colors">Siguiente</button>
+        </div>
+    </div>
+    
+    <!-- Help Modal -->
+    <div id="helpModal" class="modal-overlay">
+        <div class="modal-content">
+            <h4 id="modalTitle" class="text-2xl font-bold text-yellow-400 mb-4"></h4>
+            <p id="modalText" class="text-slate-300"></p>
+            <button id="closeModalBtn" class="w-full mt-6 bg-yellow-500 hover:bg-yellow-400 text-yellow-950 font-bold py-2 px-4 rounded-lg">¡Entendido!</button>
+        </div>
+    </div>
+
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const progressBar = document.getElementById('progressBar');
+        const helpBtns = document.querySelectorAll('.help-btn');
+        const helpModal = document.getElementById('helpModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalText = document.getElementById('modalText');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        const helpContent = [
+            { title: "¡Su Vitrina en Unilago!", text: "¡Parce, ahora vamos a 'enchular' su LinkedIn! Piense que esto es como su vitrina en un centro comercial de tecnología: tiene que verse profesional, moderno y atraer a los que saben del tema. ¡No es solo una hoja de vida, es su marca!" },
+            { title: "La Foto del Perfil", text: "¡Ojo con la foto! Nada de fotos en el paseo a Melgar o con la pola en la mano. Una foto bien presentada, sonriendo, es como decir 'listo, soy un profesional serio y agradable'. Use la luz de la ventana, es el mejor y más barato filtro que existe." },
+            { title: "Su Valla Publicitaria", text: "El banner es su valla publicitaria en la Autopista Norte. Tiene que gritar en 2 segundos '¡HEY, SOY UN DURO EN IA!'. No se complique la vida, ponga las palabras clave más importantes de su perfil y listo. ¡Que se vea limpio!" },
+            { title: "Su 'Grito de Guerra'", text: "Este es su 'grito de guerra' profesional. Es lo primero que ven después de su nombre y su foto. Sea directo, que la gente sepa de una a qué se dedica y qué sabe hacer. Es como el letrero de un bus, tiene que decir para dónde va y por dónde pasa." },
+            { title: "¡Eche el Cuento!", text: "Aquí es donde conecta con la persona. ¿Por qué se metió a estudiar IA? ¿Qué lo trasnocha? Échele carreta pero de la buena, que se note la pasión. ¡Aquí es donde demuestra que no es solo otro robot que sabe de código, sino un humano que resuelve problemas!" },
+            { title: "No Deje Espacios en Blanco", text: "No sea perezoso con esto, parce. Detalle qué aprendió en el Bootcamp, suba sus proyectos de GitHub. Un perfil sin proyectos es como un ajiaco sin pollo y sin aguacate. ¡Le falta lo más importante, la sustancia!" },
+            { title: "¡Quedó Melo!", text: "¡Felicitaciones, fiera! Su LinkedIn quedó 'melo caramelo'. Ahora no lo deje morir. Comente, comparta, conecte con gente de las empresas que le gustan. Un LinkedIn activo es como tener un vendedor trabajando para usted gratis. ¡Póngalo a producir!" }
+        ];
+
+        function showSlide(index) {
+            slides.forEach((slide) => slide.classList.add('hidden'));
+            if(slides[index]) {
+                slides[index].classList.remove('hidden');
+            }
+        }
+
+        function updateUI() {
+            const progressPercentage = ((currentSlide + 1) / totalSlides) * 100;
+            progressBar.style.width = `${progressPercentage}%`;
+            prevBtn.disabled = currentSlide === 0;
+
+            if (currentSlide === totalSlides - 1) {
+                nextBtn.classList.add('hidden');
+            } else {
+                 nextBtn.classList.remove('hidden');
+            }
+        }
+
+        function copyPrompt(buttonElement) {
+            const promptBox = buttonElement.parentElement;
+            const textToCopy = promptBox.innerText.replace(buttonElement.innerText, '').trim();
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                const originalText = buttonElement.innerText;
+                buttonElement.innerText = '¡Copiado!';
+                setTimeout(() => {
+                    buttonElement.innerText = originalText;
+                }, 2000);
+            });
+        }
+
+        function openHelpModal(slideIndex) {
+            const content = helpContent[slideIndex];
+            if (content) {
+                modalTitle.innerText = content.title;
+                modalText.innerText = content.text;
+                helpModal.classList.add('active');
+            }
+        }
+
+        function closeHelpModal() {
+            helpModal.classList.remove('active');
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+                updateUI();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+                updateUI();
+            }
+        });
+
+        helpBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const slideIndex = parseInt(btn.getAttribute('data-slide'));
+                openHelpModal(slideIndex);
+            });
+        });
+
+        closeModalBtn.addEventListener('click', closeHelpModal);
+        helpModal.addEventListener('click', (e) => {
+            if (e.target === helpModal) {
+                closeHelpModal();
+            }
+        });
+
+        // Initial setup
+        showSlide(currentSlide);
+        updateUI();
+    </script>
+</body>
+</html>
